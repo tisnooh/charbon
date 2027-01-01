@@ -191,7 +191,7 @@ export function WaitlistModal({ isOpen, onClose, source }: WaitlistModalProps) {
         aria-modal="true"
         aria-labelledby="waitlist-title"
         aria-describedby="waitlist-desc"
-        className="animate-sheet-up relative w-full max-w-md rounded-t-sheet border border-line-strong bg-coal-900 p-6 shadow-[0_40px_120px_-24px_rgba(0,0,0,0.95)] sm:rounded-sheet sm:p-8"
+        className="animate-sheet-up relative max-h-[100dvh] w-full max-w-md overflow-y-auto overscroll-contain sm:max-h-[calc(100dvh-2rem)] rounded-t-sheet border border-line-strong bg-coal-900 p-6 shadow-[0_40px_120px_-24px_rgba(0,0,0,0.95)] sm:rounded-sheet sm:p-8"
       >
         <button
           type="button"

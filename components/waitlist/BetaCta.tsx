@@ -8,6 +8,7 @@ import type { AnalyticsEventName } from '@/types';
 
 interface BetaCtaProps {
   children: ReactNode;
+  beforeOpen?: () => void;
   /** Provenance pour l'analytics et la colonne `source` en base. */
   source?: string;
   /** Événement analytics dédié déclenché au clic. */
@@ -24,6 +25,7 @@ interface BetaCtaProps {
  */
 export function BetaCta({
   children,
+  beforeOpen,
   source = 'website',
   event,
   variant = 'primary',
@@ -41,6 +43,7 @@ export function BetaCta({
       className={className}
       onClick={() => {
         if (event) track(event, { source });
+        beforeOpen?.();
         open(source);
       }}
     >

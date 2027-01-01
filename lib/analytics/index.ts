@@ -28,6 +28,8 @@ export function getConsent(): boolean | null {
   if (consent !== null) return consent;
   if (typeof window === 'undefined') return null;
   try {
+    const expires = Number(window.localStorage.getItem('charbon:cookie-consent:at'));
+    if (!(expires > Date.now())) return null;
     const stored = window.localStorage.getItem('charbon:cookie-consent');
     consent = stored === 'accepted' ? true : stored === 'refused' ? false : null;
   } catch {

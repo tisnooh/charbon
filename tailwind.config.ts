@@ -3,7 +3,7 @@ import type { Config } from 'tailwindcss';
 /**
  * CHARBON — design system tokens.
  * Source de vérité visuelle : captures officielles de l'application.
- * Ratio cible : ~75 % noir / ~20 % blanc-gris / ~5 % orange.
+ * Ratio cible : ~75 % noir / ~20 % blanc-gris / ~5 % bleu électrique.
  */
 const config: Config = {
   content: [
@@ -58,15 +58,15 @@ const config: Config = {
           600: '#757370',
           700: '#52504E',
         },
-        /* Orange braise — le signal */
+        /* Bleu électrique — le signal */
         ember: {
-          300: '#FF9057',
-          400: '#FF6A1A',
-          500: '#F85404',
-          600: '#E04A00',
-          700: '#B93A00',
-          800: '#7A2800',
-          900: '#3D1500',
+          300: '#91C8FF',
+          400: '#66A4FF',
+          500: '#3B82FF',
+          600: '#3679F0',
+          700: '#2454A8',
+          800: '#163463',
+          900: '#0A1836',
         },
       },
       fontFamily: {

@@ -18,7 +18,7 @@ type ButtonAsLink = CommonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { hr
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    'bg-ember-500 text-coal-950 font-semibold hover:bg-ember-400 active:bg-ember-600 shadow-[0_10px_30px_-14px_rgba(248,84,4,0.8)] hover:shadow-[0_16px_40px_-14px_rgba(248,84,4,0.55)]',
+    'bg-ember-500 text-coal-950 font-semibold hover:bg-ember-400 active:bg-ember-600 shadow-[0_10px_30px_-14px_rgba(59,130,255,0.8)] hover:shadow-[0_16px_40px_-14px_rgba(59,130,255,0.55)]',
   ghost: 'border border-line-strong text-ink-100 hover:border-ink-600 hover:bg-coal-800/70',
   quiet: 'text-ink-400 hover:text-ink-100',
   dark: 'border border-line bg-coal-800 text-ink-100 hover:bg-coal-750 hover:border-line-strong',

@@ -7,7 +7,7 @@ import type { ProofStateCopy } from '@/types/content';
 /**
  * Grande Proof Line verticale — la ligne se construit au scroll,
  * les états apparaissent en cascade. Couleurs fidèles à l'app :
- * ○ planifié, ● blanc tenu, ● orange prouvé, ○ pointillé en attente.
+ * ○ planifié, ● blanc tenu, ● bleu électrique prouvé, ○ pointillé en attente.
  */
 export function ProofLine({ states }: { states: ProofStateCopy[] }) {
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.12 });
@@ -60,7 +60,7 @@ function ProofNode({ id }: { id: ProofStateCopy['id'] }) {
   if (id === 'proven') {
     return (
       <span aria-hidden className={cn(shell, 'bg-coal-950')}>
-        <span className="h-4 w-4 rounded-full bg-ember-500 shadow-[0_0_20px_rgba(248,84,4,0.85)]" />
+        <span className="h-4 w-4 rounded-full bg-ember-500 shadow-[0_0_20px_rgba(59,130,255,0.85)]" />
       </span>
     );
   }

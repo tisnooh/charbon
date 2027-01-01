@@ -20,15 +20,17 @@ interface ScoreArcProps {
   strokeWidth?: number;
   /** Délai de dessin (ms). */
   delay?: number;
+  /** Durée de transition lors d’un changement de valeur du ring. */
+  valueDuration?: number;
 }
 
 /**
- * Jauge Charbon — reproduit le trait orange des captures :
+ * Jauge Charbon — reproduit le trait bleu électrique des captures :
  * courbe en parenthèse, extrémités rondes, fondu en entrée et en sortie,
- * cœur braise brillant. Se dessine à l'entrée dans le viewport ;
+ * cœur bleu brillant. Se dessine à l'entrée dans le viewport ;
  * instantané si prefers-reduced-motion.
  */
-export function ScoreArc({ value, variant = 'swoosh', sweep, className, strokeWidth = 2.25, delay = 0 }: ScoreArcProps) {
+export function ScoreArc({ value, variant = 'swoosh', sweep, className, strokeWidth = 2.25, delay = 0, valueDuration }: ScoreArcProps) {
   const gradientId = useId().replace(/[^a-zA-Z0-9]/g, '');
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.3 });
   const reduced = useReducedMotion();
@@ -49,10 +51,10 @@ export function ScoreArc({ value, variant = 'swoosh', sweep, className, strokeWi
               x2="24.3"
               y2="90.5"
             >
-              <stop offset="0%" stopColor="#B93A00" stopOpacity="0.45" />
-              <stop offset="5%" stopColor="#FD6A10" stopOpacity="1" />
-              <stop offset="72%" stopColor="#F85404" stopOpacity="1" />
-              <stop offset="100%" stopColor="#7A2800" stopOpacity="0.12" />
+              <stop offset="0%" stopColor="#2454A8" stopOpacity="0.45" />
+              <stop offset="5%" stopColor="#66A4FF" stopOpacity="1" />
+              <stop offset="72%" stopColor="#3B82FF" stopOpacity="1" />
+              <stop offset="100%" stopColor="#163463" stopOpacity="0.12" />
             </linearGradient>
           </defs>
           <circle
@@ -74,10 +76,10 @@ export function ScoreArc({ value, variant = 'swoosh', sweep, className, strokeWi
         <svg viewBox="0 0 100 100" className="h-full w-full" style={{ transform: 'rotate(255deg)' }}>
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FD6A10" />
-              <stop offset="55%" stopColor="#F05000" />
-              <stop offset="85%" stopColor="#B93A00" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#7A2800" stopOpacity="0.12" />
+              <stop offset="0%" stopColor="#66A4FF" />
+              <stop offset="55%" stopColor="#3679F0" />
+              <stop offset="85%" stopColor="#2454A8" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#163463" stopOpacity="0.12" />
             </linearGradient>
           </defs>
           <circle
@@ -91,7 +93,7 @@ export function ScoreArc({ value, variant = 'swoosh', sweep, className, strokeWi
             pathLength={100}
             strokeDasharray={`${Math.max(0, Math.min(100, sweep ?? value))} 100`}
             strokeDashoffset={drawn ? 0 : 100}
-            style={{ transition }}
+            style={{ transition: valueDuration ? transition + `, stroke-dasharray ${valueDuration}ms cubic-bezier(0.33, 0.67, 0.67, 1)` : transition }}
           />
         </svg>
       )}

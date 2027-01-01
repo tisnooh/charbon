@@ -7,7 +7,7 @@ type FocusCopy = AppScreenCopy['focus'];
 
 /**
  * Écran FOCUS — extrapolé strictement depuis le langage visuel existant :
- * même fond noir, même orange braise, même typographie fine,
+ * même fond noir, même bleu électrique, même typographie fine,
  * anneau de progression inspiré de l'arc du Discipline Score.
  */
 export function FocusScreen({ c, progress = 58 }: { c: FocusCopy; progress?: number }) {

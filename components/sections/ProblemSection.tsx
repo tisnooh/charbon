@@ -10,7 +10,7 @@ export function ProblemSection() {
   const p = copy.problem;
 
   return (
-    <section id="probleme" className={cn('relative border-t border-line/60', 'py-28 md:py-36 lg:py-44')}>
+    <section id="probleme" className={cn('relative border-t border-line/60', 'py-20 md:py-24 lg:py-28')}>
       <div className={container}>
         <div className="max-w-4xl">
           <Reveal>
@@ -28,7 +28,7 @@ export function ProblemSection() {
           </Reveal>
 
           {/* "C'est de le faire. Encore. Et encore." — typo majeure, lignes décalées */}
-          <div className="mt-12 md:mt-16">
+          <div className="mt-8 md:mt-10">
             {p.accent.map((line, i) => (
               <Reveal key={line} delay={140 + i * 110}>
                 <p
@@ -45,15 +45,7 @@ export function ProblemSection() {
             ))}
           </div>
 
-          <Reveal delay={180}>
-            <div className="mt-14 max-w-xl space-y-2 md:mt-20 md:ml-[8%]">
-              {p.body.map((line) => (
-                <p key={line} className="text-body-lg leading-relaxed text-ink-500">
-                  {line}
-                </p>
-              ))}
-            </div>
-          </Reveal>
+
         </div>
       </div>
     </section>

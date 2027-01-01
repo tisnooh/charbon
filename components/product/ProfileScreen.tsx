@@ -28,7 +28,7 @@ export function ProfileScreen({ c, tabs }: { c: ProfileCopy; tabs: string[] }) {
         </div>
 
         {/* Statistiques */}
-        <div className="mt-[7cqw] border-t border-line">
+        <div className="mt-[18cqw] border-t border-line">
           {c.stats.map((s) => (
             <div key={s.label} className="flex items-center justify-between border-b border-line py-[3.4cqw]">
               <span className="text-[3.6cqw] text-ink-500">{s.label}</span>

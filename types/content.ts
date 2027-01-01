@@ -156,17 +156,17 @@ export interface Content {
     label: string;
     title: string;
     value: number;
-    delta: string;
     caption: string;
     body: string;
     dailyTitle: string;
     dailyText: string;
     disciplineTitle: string;
     disciplineText: string;
-    headline: string;
-    subheadline: string;
-    streak: string;
-    held: string;
+    startValue: number;
+    before: string;
+    after: string;
+    plan: string;
+    result: string;
     illustrative: string;
   };
   how: {
