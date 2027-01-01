@@ -368,33 +368,28 @@ export const fr: Content = {
     },
     contactTitle: 'Nous écrire',
     contactText: 'Décris ton problème en quelques lignes, avec l’email utilisé pour la bêta.',
-    emailPlaceholder: '[EMAIL SUPPORT À RENSEIGNER]',
+    emailPlaceholder: 'L’adresse de support sera publiée dès qu’elle sera disponible.',
     responseNote: 'Nous répondons dès que possible, dans l’ordre d’arrivée.',
   },
   legal: {
     mentions: {
       title: 'Mentions légales',
-      updated: 'Dernière mise à jour : [DATE À RENSEIGNER]',
+      updated: 'Version de développement',
       intro: [
         'Ce site est le site officiel de Charbon, application mobile de discipline, accountability et exécution assistée par IA.',
-        'Les informations légales ci-dessous seront complétées dès l’immatriculation de la structure éditrice.',
+        'L’activité Charbon est en cours de développement.',
       ],
       blocks: [
         {
           heading: 'Éditeur du site',
           paragraphs: [
-            'Raison sociale : [RAISON SOCIALE À RENSEIGNER]',
-            'Forme juridique et capital : [FORME JURIDIQUE ET CAPITAL À RENSEIGNER]',
-            'Siège social : [ADRESSE À RENSEIGNER]',
-            'Directeur de la publication : [NOM DU DIRECTEUR DE LA PUBLICATION À RENSEIGNER]',
-            'Contact : [EMAIL SUPPORT À RENSEIGNER]',
+            'getcharbon est le nom provisoire du projet Charbon, en cours de développement en France.',
           ],
         },
         {
           heading: 'Hébergement',
           paragraphs: [
             'Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.',
-            'Données d’hébergement de la waitlist : Supabase, [RÉGION À RENSEIGNER].',
           ],
         },
         {
@@ -415,17 +410,17 @@ export const fr: Content = {
     },
     privacy: {
       title: 'Confidentialité',
-      updated: 'Dernière mise à jour : [DATE À RENSEIGNER]',
+      updated: 'Version de développement',
       intro: [
-        'Tes engagements restent les tiens. Cette page explique, sans jargon, quelles données sont traitées sur ce site et dans l’application, et pourquoi.',
+        'L’activité Charbon est en cours de développement. Cette page décrit les données utilisées sur le site de présentation.',
       ],
       blocks: [
         {
           heading: 'Ce que nous collectons',
           bullets: [
             'Ton adresse email, lorsque tu rejoins la liste d’attente bêta.',
-            'La provenance de ta visite (paramètres utm), pour comprendre quels canaux fonctionnent.',
-            'Des mesures d’audience anonymisées (pages vues, profondeur de scroll), sans traceur publicitaire.',
+            'La provenance de ta visite, si tu acceptes la mesure d’audience.',
+            'Des événements de navigation, comme les pages vues et la profondeur de défilement, si tu acceptes la mesure d’audience.',
           ],
         },
         {
@@ -437,25 +432,17 @@ export const fr: Content = {
           ],
         },
         {
-          heading: 'Dans l’application',
-          bullets: [
-            'Objectifs privés par défaut.',
-            'Preuves privées, supprimables à tout moment.',
-            'Contrôle complet de tes données, jusqu’à la suppression du compte.',
-          ],
-        },
-        {
           heading: 'Durées de conservation',
           paragraphs: [
             'Les adresses email de la liste d’attente sont conservées jusqu’au lancement, puis jusqu’à ta demande de suppression.',
-            'Tu peux demander la suppression de tes données à tout moment : [EMAIL SUPPORT À RENSEIGNER].',
+            'La page Support indique comment contacter Charbon dès qu’une adresse est disponible.',
           ],
         },
         {
           heading: 'Cookies',
           paragraphs: [
             'Seuls des cookies strictement nécessaires au fonctionnement sont déposés sans ton accord.',
-            'La mesure d’audience anonymisée et le souvenir de ton choix ne s’activent qu’après acceptation.',
+            'La mesure d’audience s’active uniquement si tu l’acceptes. Le site mémorise aussi ton refus.',
             'Aucun cookie publicitaire, aucun traceur tiers.',
             'Durée de conservation de ton choix : 6 mois.',
           ],
@@ -464,24 +451,24 @@ export const fr: Content = {
           heading: 'Tes droits',
           paragraphs: [
             'Conformément au RGPD, tu disposes d’un droit d’accès, de rectification, d’effacement, de limitation et de portabilité de tes données.',
-            'Responsable de traitement : [RAISON SOCIALE À RENSEIGNER], [ADRESSE À RENSEIGNER].',
+            'Les coordonnées du responsable de traitement seront publiées dès qu’elles seront confirmées.',
           ],
         },
       ],
     },
     terms: {
       title: 'Conditions d’utilisation',
-      updated: 'Dernière mise à jour : [DATE À RENSEIGNER]',
+      updated: 'Version de développement',
       intro: [
-        'Les présentes conditions régissent l’utilisation du site charbon et, le moment venu, de l’application Charbon.',
-        'Charbon est actuellement en phase de préparation / bêta : certaines fonctionnalités décrites sur ce site ne sont pas encore publiques.',
+        'Ces conditions concernent le site de présentation de Charbon.',
+        'L’activité Charbon est en cours de développement.',
       ],
       blocks: [
         {
           heading: 'Statut du service',
           paragraphs: [
             'L’inscription à la liste d’attente ne constitue ni un droit d’accès, ni un engagement de date de lancement.',
-            'Les accès bêta sont ouverts progressivement, par vagues.',
+            'Les fonctionnalités présentées peuvent évoluer avant le lancement.',
           ],
         },
         {
@@ -493,22 +480,10 @@ export const fr: Content = {
           ],
         },
         {
-          heading: 'Compte et contenus',
-          paragraphs: [
-            'Tu restes propriétaire des contenus que tu saisies (objectifs, engagements, preuves).',
-            'Tu peux supprimer tes preuves et ton compte à tout moment depuis l’application.',
-          ],
-        },
-        {
           heading: 'Responsabilité',
           paragraphs: [
             'Charbon fournit des indicateurs personnels de constance. Ces indicateurs sont informatifs : ils ne constituent ni une certification, ni un conseil professionnel.',
-            '[RAISON SOCIALE À RENSEIGNER] ne saurait être tenue responsable des décisions prises sur la base de ces indicateurs.',
           ],
-        },
-        {
-          heading: 'Droit applicable',
-          paragraphs: ['Les présentes conditions sont soumises au droit [PAYS À RENSEIGNER].'],
         },
       ],
     },
