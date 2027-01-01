@@ -5,8 +5,8 @@ import { useInView } from '@/lib/hooks/useInView';
 import { useReducedMotion } from '@/lib/hooks/useReducedMotion';
 import { cn } from '@/lib/utils/cn';
 
-// Une entrée horizontale rejoint le sommet de l’arc sans cassure.
-const SWOOSH_PATH = 'M 46 2 H 50 A 48 48 0 0 1 84.9 83';
+// Arc d’origine : rayon 48, départ à 281° et balayage de 34 %.
+const SWOOSH_PATH = 'M 59.159 2.882 A 48 48 0 0 1 84.876 82.980';
 
 interface ScoreArcProps {
   /** Valeur 0–100 (sémantique : utilisée pour le variant ring). */
@@ -49,15 +49,16 @@ export function ScoreArc({ value, variant = 'swoosh', sweep, className, strokeWi
             <linearGradient
               id={gradientId}
               gradientUnits="userSpaceOnUse"
-              x1="0"
-              y1="2"
-              x2="84.9"
-              y2="83"
+              gradientTransform="rotate(281 50 50)"
+              x1="98"
+              y1="50"
+              x2="24.3"
+              y2="90.5"
             >
-              <stop offset="0%" stopColor="#2454A8" stopOpacity="0" />
-              <stop offset="50%" stopColor="#66A4FF" />
-              <stop offset="82%" stopColor="#3B82FF" />
-              <stop offset="100%" stopColor="#163463" stopOpacity="0.18" />
+              <stop offset="0%" stopColor="#2454A8" stopOpacity="0.45" />
+              <stop offset="5%" stopColor="#66A4FF" />
+              <stop offset="72%" stopColor="#3B82FF" />
+              <stop offset="100%" stopColor="#163463" stopOpacity="0.12" />
             </linearGradient>
           </defs>
           <path
