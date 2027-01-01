@@ -5,6 +5,9 @@ import { useInView } from '@/lib/hooks/useInView';
 import { useReducedMotion } from '@/lib/hooks/useReducedMotion';
 import { cn } from '@/lib/utils/cn';
 
+// Une entrée horizontale rejoint le sommet de l’arc sans cassure.
+const SWOOSH_PATH = 'M 0 2 H 50 A 48 48 0 0 1 84.9 83';
+
 interface ScoreArcProps {
   /** Valeur 0–100 (sémantique : utilisée pour le variant ring). */
   value: number;
@@ -26,8 +29,8 @@ interface ScoreArcProps {
 
 /**
  * Jauge Charbon — reproduit le trait bleu électrique des captures :
- * courbe en parenthèse, extrémités rondes, fondu en entrée et en sortie,
- * cœur bleu brillant. Se dessine à l'entrée dans le viewport ;
+ * trait lumineux qui arrive de la gauche puis dessine la courbe.
+ * Se dessine à l'entrée dans le viewport ;
  * instantané si prefers-reduced-motion.
  */
 export function ScoreArc({ value, variant = 'swoosh', sweep, className, strokeWidth = 2.25, delay = 0, valueDuration }: ScoreArcProps) {
@@ -41,35 +44,43 @@ export function ScoreArc({ value, variant = 'swoosh', sweep, className, strokeWi
   return (
     <div ref={ref} aria-hidden className={cn('pointer-events-none', className)}>
       {variant === 'swoosh' ? (
-        <svg viewBox="0 0 100 100" className="h-full w-full">
+        <svg viewBox="0 0 100 100" className="score-arc-swoosh h-full w-full">
           <defs>
             <linearGradient
               id={gradientId}
               gradientUnits="userSpaceOnUse"
-              x1="98"
-              y1="50"
-              x2="24.3"
-              y2="90.5"
+              x1="0"
+              y1="2"
+              x2="84.9"
+              y2="83"
             >
-              <stop offset="0%" stopColor="#2454A8" stopOpacity="0.45" />
-              <stop offset="5%" stopColor="#66A4FF" stopOpacity="1" />
-              <stop offset="72%" stopColor="#3B82FF" stopOpacity="1" />
-              <stop offset="100%" stopColor="#163463" stopOpacity="0.12" />
+              <stop offset="0%" stopColor="#2454A8" stopOpacity="0" />
+              <stop offset="50%" stopColor="#66A4FF" />
+              <stop offset="82%" stopColor="#3B82FF" />
+              <stop offset="100%" stopColor="#163463" stopOpacity="0.18" />
             </linearGradient>
           </defs>
-          <circle
-            cx="50"
-            cy="50"
-            r="48"
+          <path
+            d={SWOOSH_PATH}
+            className={cn('score-arc-trace', drawn && 'score-arc-drawn')}
             fill="none"
             stroke={`url(#${gradientId})`}
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             pathLength={100}
-            strokeDasharray={`${Math.max(0, Math.min(100, sweep ?? 34))} 100`}
-            strokeDashoffset={drawn ? 0 : 100}
-            transform="rotate(281 50 50)"
-            style={{ transition }}
+            strokeDasharray="100 102"
+            style={{ transitionDelay: `${delay}ms` }}
+          />
+          <path
+            d={SWOOSH_PATH}
+            className={cn('score-arc-tip', inView && !reduced && 'score-arc-tip-running')}
+            fill="none"
+            stroke="#91C8FF"
+            strokeWidth={strokeWidth + 0.6}
+            strokeLinecap="round"
+            pathLength={100}
+            strokeDasharray="3 110"
+            style={{ animationDelay: `${delay}ms` }}
           />
         </svg>
       ) : (
